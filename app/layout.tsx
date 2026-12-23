@@ -53,9 +53,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/narendar-logo.png',
-        width: 1254,
-        height: 1254,
-        alt: 'Narendar Home Tuitions logo',
+        width: 1536,
+        height: 1024,
+        alt: 'Narendar Home Tuitions, Ramanthapur logo',
       },
     ],
   },
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#053067',
+  themeColor: '#001850',
   width: 'device-width',
   initialScale: 1,
 }
@@ -87,7 +87,7 @@ const jsonLd = {
   name: BUSINESS_NAME,
   image: `${SITE_URL}/images/narendar-logo.png`,
   url: SITE_URL,
-  telephone: '+91-6302267422',
+  telephone: '+91-6304079622',
   slogan: 'Learn Today, Lead Tomorrow',
   description:
     'Home tuition enquiries for school students in Ramanthapur, Hyderabad. Class, curriculum, subject, schedule and tutor availability can be discussed before any arrangement is confirmed.',

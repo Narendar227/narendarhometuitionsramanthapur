@@ -1,12 +1,12 @@
-import { ClipboardList, PhoneCall, Rocket, UserCheck } from 'lucide-react'
+import { ClipboardList, MessageCircle, Rocket, UserCheck } from 'lucide-react'
 import { ScrollReveal } from './scroll-reveal'
 import { SectionHeading } from './section-heading'
 
 const STEPS = [
   {
-    icon: PhoneCall,
+    icon: MessageCircle,
     title: 'Share an enquiry',
-    desc: 'Call, WhatsApp or use the parent form to share class, subject, locality and preferred timing.',
+    desc: 'WhatsApp us or use the parent form to share class, subject, locality and preferred timing.',
   },
   {
     icon: ClipboardList,

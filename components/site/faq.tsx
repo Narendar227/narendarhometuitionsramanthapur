@@ -8,14 +8,14 @@ import { ScrollReveal } from './scroll-reveal'
 import { SectionHeading } from './section-heading'
 
 const FAQS = [
-  { q: 'How can I enquire about home tuition in Ramanthapur?', a: 'Use the parent enquiry form or call or WhatsApp the number on this site. Share the student’s class, board, subjects, locality and preferred schedule so tutor availability can be discussed.' },
+  { q: 'How can I enquire about home tuition in Ramanthapur?', a: 'Use the parent enquiry form or WhatsApp the number on this site. Share the student’s class, board, subjects, locality and preferred schedule so tutor availability can be discussed.' },
   { q: 'Which classes and subjects can I ask about?', a: 'The site lists school-age classes through intermediate and degree enquiries, plus subjects such as Maths, Science, English, languages, commerce and social studies. Availability depends on the specific class and subject.' },
   { q: 'Which curricula can I mention in an enquiry?', a: 'CBSE, ICSE, Telangana State Board, IB and IGCSE are listed on this site. Include the student’s exact curriculum and class so availability can be discussed.' },
   { q: 'Can I ask about nearby localities?', a: 'Ramanthapur is the primary location. Families in Uppal, Habsiguda, Amberpet, Tarnaka, Nacharam or Boduppal can enquire; travel and tutor schedules need to be confirmed individually.' },
   { q: 'Is tutor availability or an academic result guaranteed?', a: 'No tutor, schedule, start date or academic result is guaranteed by this website. Options and expectations are discussed before any arrangement is confirmed.' },
-  { q: 'How does a home tuition enquiry work?', a: 'Submit the parent form or contact the business by phone or WhatsApp. The form prepares a WhatsApp message for you to review and send.' },
+  { q: 'How does a home tuition enquiry work?', a: 'Submit the parent form or contact the business by WhatsApp. The form prepares a WhatsApp message for you to review and send.' },
   { q: 'What details should I include?', a: 'Share the student’s class, subjects, curriculum, locality, preferred times and any learning requirements you would like to discuss.' },
-  { q: 'How do I contact Narendar Home Tuitions in Ramanthapur?', a: 'Call or WhatsApp the contact number shown on this site, or use the parent enquiry form. You can also open the Ramanthapur map location from the contact page.' },
+  { q: 'How do I contact Narendar Home Tuitions in Ramanthapur?', a: 'WhatsApp the contact number shown on this site, or use the parent enquiry form. You can also open the Ramanthapur map location from the contact page.' },
 ]
 
 function FaqItem({ q, a }: { q: string; a: string }) {

@@ -1,12 +1,14 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { CheckCircle2, MapPin, Send } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ScrollReveal } from './scroll-reveal'
 import { SectionHeading } from './section-heading'
-import { BUSINESS_NAME, FORM_WHATSAPP_NUMBER, LOCATION, PHONE_DISPLAY, PHONE_TEL, PRIMARY_LOCATION, WHATSAPP_URL } from './site-data'
+import { WhatsAppIcon } from './whatsapp-icon'
+import { openWhatsAppChat } from './whatsapp'
+import { BUSINESS_NAME, FORM_WHATSAPP_NUMBER, LOCATION, PHONE_DISPLAY, PRIMARY_LOCATION, WHATSAPP_URL } from './site-data'
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false)
@@ -23,7 +25,7 @@ export function Contact() {
     const text = `Hi ${BUSINESS_NAME},\n\nName: ${name}\nPhone: ${phone}\nClass: ${grade}\nSubject: ${subject}\nLocality: ${PRIMARY_LOCATION}, Hyderabad\nMessage: ${message}`
     const whatsappUrl = new URL(`https://wa.me/${FORM_WHATSAPP_NUMBER}`)
     whatsappUrl.searchParams.set('text', text)
-    window.open(whatsappUrl.toString(), '_blank', 'noopener,noreferrer')
+    openWhatsAppChat(whatsappUrl.toString())
     setSubmitted(true)
   }
 
@@ -46,24 +48,13 @@ export function Contact() {
             <div className="rounded-3xl bg-brand p-8 text-brand-foreground shadow-xl shadow-brand/20">
               <h3 className="font-serif text-2xl font-semibold">Get in touch</h3>
               <p className="mt-2 text-sm text-brand-foreground/80">
-                Call or WhatsApp to discuss a home tuition enquiry.
+                Message us on WhatsApp to discuss a home tuition enquiry.
               </p>
 
               <ul className="mt-7 flex flex-col gap-5">
                 <li className="flex items-start gap-4">
                   <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-foreground/10 text-gold">
-                    <Phone className="size-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs uppercase tracking-wide text-brand-foreground/70">Call us</p>
-                    <a href={PHONE_TEL} className="text-lg font-semibold hover:text-gold">
-                      {PHONE_DISPLAY}
-                    </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-foreground/10 text-gold">
-                    <MessageCircle className="size-5" />
+                    <WhatsAppIcon className="size-5" />
                   </span>
                   <div>
                     <p className="text-xs uppercase tracking-wide text-brand-foreground/70">WhatsApp</p>
@@ -73,8 +64,9 @@ export function Contact() {
                       rel="noopener noreferrer"
                       className="text-lg font-semibold hover:text-gold"
                     >
-                      Chat with us
+                      {PHONE_DISPLAY}
                     </a>
+                    <p className="text-xs text-brand-foreground/70">Chat with us on WhatsApp</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
@@ -88,22 +80,15 @@ export function Contact() {
                 </li>
               </ul>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={PHONE_TEL}
-                  className={cn(buttonVariants(), 'h-12 flex-1 gap-2 rounded-full bg-gold text-base font-semibold text-gold-foreground hover:bg-gold/90')}
-                >
-                  <Phone className="size-4" />
-                  Call Now
-                </a>
+              <div className="mt-8 flex">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: 'outline' }), 'h-12 flex-1 gap-2 rounded-full border-brand-foreground/30 bg-transparent text-base font-semibold text-brand-foreground hover:bg-brand-foreground/10 hover:text-brand-foreground')}
+                  className={cn(buttonVariants(), 'h-12 flex-1 gap-2 rounded-full bg-gold text-base font-semibold text-gold-foreground hover:bg-gold/90')}
                 >
-                  <MessageCircle className="size-4" />
-                  WhatsApp
+                  <WhatsAppIcon className="size-4" />
+                  WhatsApp Now
                 </a>
               </div>
             </div>
@@ -119,8 +104,13 @@ export function Contact() {
                   </span>
                   <h3 className="font-serif text-2xl font-semibold text-brand">Thank you!</h3>
                   <p className="max-w-sm text-sm text-muted-foreground">
-                    Your details are ready in WhatsApp. If it did not open, please call us at{' '}
-                    <a href={PHONE_TEL} className="font-semibold text-brand">
+                    Your details are ready in WhatsApp. If it did not open, message us on WhatsApp at{' '}
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand"
+                    >
                       {PHONE_DISPLAY}
                     </a>
                     .
@@ -207,7 +197,7 @@ export function Contact() {
                     Send Enquiry via WhatsApp
                   </Button>
                   <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                    <MessageCircle className="size-3.5" />
+                    <WhatsAppIcon className="size-3.5" />
                     Review the prepared message and send it in WhatsApp to share your enquiry.
                   </p>
                 </form>

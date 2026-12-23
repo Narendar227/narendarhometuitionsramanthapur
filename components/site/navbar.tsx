@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { GraduationCap, Menu, Phone, UserPlus, X } from 'lucide-react'
+import { GraduationCap, Menu, UserPlus, X } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { PHONE_TEL } from './site-data'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -50,10 +49,10 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2" aria-label="Narendar Home Tuitions home">
           <Image
             src="/images/narendar-logo.png"
-            alt="Narendar Home Tuitions"
-            width={140}
-            height={140}
-            sizes="(min-width: 1024px) 64px, 56px"
+            alt="Narendar Home Tuitions, Ramanthapur"
+            width={1536}
+            height={1024}
+            sizes="(min-width: 1024px) 96px, 84px"
             className="h-14 w-auto lg:h-16"
             priority
           />
@@ -73,13 +72,6 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href={PHONE_TEL}
-            className={cn(buttonVariants({ variant: 'outline' }), 'h-11 gap-2 rounded-full border-brand/25 bg-background px-4 text-sm font-semibold text-brand hover:bg-secondary')}
-          >
-            <Phone className="size-4" />
-            Call
-          </a>
           <Link
             href="/join-tutor"
             className={cn(buttonVariants({ variant: 'outline' }), 'h-11 gap-2 rounded-full border-brand/25 bg-background px-4 text-sm font-semibold text-brand hover:bg-secondary')}
@@ -128,14 +120,6 @@ export function Navbar() {
           ))}
         </ul>
         <div className="mt-3 flex flex-col gap-2">
-          <a
-            href={PHONE_TEL}
-            onClick={() => setOpen(false)}
-            className={cn(buttonVariants({ variant: 'outline' }), 'h-12 w-full gap-2 rounded-full border-brand/25 bg-background text-base font-semibold text-brand hover:bg-secondary')}
-          >
-            <Phone className="size-4" />
-            Call
-          </a>
           <Link
             href="/join-parent"
             onClick={() => setOpen(false)}

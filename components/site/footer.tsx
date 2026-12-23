@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { MapPin, MessageCircle, Phone } from 'lucide-react'
-import { BUSINESS_NAME, LOCATION, MAP_LINK, PHONE_DISPLAY, PHONE_TEL, PRIMARY_LOCATION, WHATSAPP_URL } from './site-data'
+import { MapPin } from 'lucide-react'
+import { BUSINESS_NAME, LOCATION, MAP_LINK, PHONE_DISPLAY, PRIMARY_LOCATION, WHATSAPP_URL } from './site-data'
+import { WhatsAppIcon } from './whatsapp-icon'
 
 const QUICK_LINKS = [
   { label: 'Home', href: '/' },
@@ -29,11 +30,11 @@ export function Footer() {
             <span className="inline-flex w-fit rounded-2xl bg-brand-foreground p-2">
               <Image
                 src="/images/narendar-logo.png"
-                alt="Narendar Home Tuitions"
-                width={150}
-                height={150}
-                sizes="56px"
-                className="h-14 w-auto"
+                alt="Narendar Home Tuitions, Ramanthapur"
+                width={1536}
+                height={1024}
+                sizes="(min-width: 640px) 96px, 84px"
+                className="h-16 w-auto"
               />
             </span>
             <p className="max-w-xs text-sm leading-relaxed text-brand-foreground/75">
@@ -89,18 +90,14 @@ export function Footer() {
               ))}
             </ul>
             <div className="flex flex-col gap-2">
-              <a href={PHONE_TEL} className="flex items-center gap-2 text-sm font-medium hover:text-gold">
-                <Phone className="size-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm font-medium hover:text-gold"
               >
-                <MessageCircle className="size-4 text-gold" />
-                WhatsApp us
+                <WhatsAppIcon className="size-4 text-gold" />
+                WhatsApp: {PHONE_DISPLAY}
               </a>
               <p className="flex items-center gap-2 text-sm text-brand-foreground/75">
                 <MapPin className="size-4 text-gold" />
